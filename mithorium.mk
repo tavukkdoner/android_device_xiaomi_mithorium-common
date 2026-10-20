@@ -326,6 +326,7 @@ PRODUCT_PACKAGES += \
 # Graphics
 ifeq ($(TARGET_SUPPORTS_BLUR1),true)
 PRODUCT_PRODUCT_PROPERTIES += ro.surface_flinger.supports_background_blur=1
+PRODUCT_PRODUCT_PROPERTIES += debug.renderengine.blur_algorithm=kawase_darkmoon
 PRODUCT_SYSTEM_PROPERTIES += debug.renderengine.backend=skiavkthreaded
 else
 PRODUCT_SYSTEM_PROPERTIES += debug.renderengine.backend=skiaglthreaded
