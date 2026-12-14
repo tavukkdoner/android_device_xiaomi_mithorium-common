@@ -474,19 +474,30 @@ PRODUCT_PACKAGES += \
 endif
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-lineage
 ifeq ($(TARGET_HAS_NO_RADIO),true)
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-noradio
+PRODUCT_PACKAGES += \
+    FrameworksNoRadioResCommon
 else
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-radio
+PRODUCT_PACKAGES += \
+    CarrierConfigResCommon \
+    FrameworksRadioResCommon \
+    TelephonyResCommon
 endif
 ifeq ($(TARGET_IS_TABLET),true)
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-tablet
+PRODUCT_PACKAGES += \
+    FrameworksTabletResCommon
 endif
 
+PRODUCT_PACKAGES += \
+    DeviceAsWebcamCommon \
+    FrameworksResCommon \
+    LineageSDKResCommon \
+    SettingsLibOverlayCommon \
+    SettingsResCommon \
+    SystemUIResCommon
+
 PRODUCT_ENFORCE_RRO_TARGETS := *
-PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(LOCAL_PATH)/overlay-radio/packages/apps/CarrierConfig
 
 # Perf
 PRODUCT_PACKAGES += \
