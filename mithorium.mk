@@ -474,7 +474,6 @@ PRODUCT_PACKAGES += \
 endif
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-lineage
 ifeq ($(TARGET_HAS_NO_RADIO),true)
 PRODUCT_PACKAGES += \
     FrameworksNoRadioResCommon
